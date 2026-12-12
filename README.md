@@ -38,8 +38,8 @@ tic-tac-toe-game/
 3. Open index.html in your browser.
 
 ## Contributors
-- Developer 1: [GitHub username]
-- Developer 2: [GitHub username]
+- Developer 1: Elaine
+- Developer 2: Fardosa
 
 ## License
 To be determined.
