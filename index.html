@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Play the classic Tic-Tac-Toe game with a friend or against the computer.">
+
+    <title>Tic-Tac-Toe | Neon Arcade</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        
+        <!-- 1. SPLASH SCREEN -->
+        
+
+        <section id="splash-screen" class="screen splash-screen">
+
+            <div class="splash-content">
+
+                <header class="splash-header">
+                    <h1 class="game-title">
+                        <span>T</span><span>I</span><span>C</span>
+                        <span> </span>
+                        <span>T</span><span>A</span><span>C</span>
+                        <span> </span>
+                        <span>T</span><span>O</span><span>E</span>
+                    </h1>
+
+                    <p class="splash-subtitle">
+                        
+                    </p>
+                </header>
+
+                <div class="splash-symbols" aria-hidden="true">
+                    <span class="symbol-x">X</span>
+                    <span class="symbol-x">X</span>
+                    <span class="symbol-o">O</span>
+                </div>
+
+                <div class="loading-container">
+
+                    <p id="loading-label" class="loading-label">
+                        LOADING GAME...
+                    </p>
+
+                    <div
+                        class="loading-track"
+                        role="progressbar"
+                        aria-label="Game loading progress"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="0"
+                        id="loading-progress">
+
+                        <div
+                            class="loading-fill"
+                            id="loading-fill">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 2. HOME SCREEN -->
+
+        <section
+            id="home-screen"
+            class="screen home-screen"
+            hidden>
+
+            <div class="home-content">
+
+                <header class="home-header">
+
+                    <h1 class="game-title">
+                        TIC TAC TOE
+                    </h1>
+
+                    <p class="game-subtitle">
+                        READY PLAYER ONE?
+                    </p>
+
+                </header>
+
+
+                <!-- Small Game Preview -->
+
+                <div class="home-board-preview" aria-hidden="true">
+
+                    <span class="preview-cell preview-x">X</span>
+                    <span class="preview-cell"></span>
+                    <span class="preview-cell preview-o">O</span>
+
+                    <span class="preview-cell"></span>
+                    <span class="preview-cell preview-x">X</span>
+                    <span class="preview-cell"></span>
+
+                    <span class="preview-cell preview-o">O</span>
+                    <span class="preview-cell"></span>
+                    <span class="preview-cell preview-x">X</span>
+
+                </div>
+
+
+                <!-- Home Controls -->
+
+                <div class="home-controls">
+
+                    <button
+                        type="button"
+                        id="start-button"
+                        class="btn btn-primary">
+
+                        PLAY
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="settings-button"
+                        class="btn btn-secondary">
+
+                        <span aria-hidden="true">⚙</span>
+                        SETTINGS
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 3. PALM TREE TRANSITION SCREEN    -->
+
+
+        <section
+            id="transition-screen"
+            class="screen transition-screen"
+            hidden>
+
+            <div class="transition-content">
+
+                <p class="transition-label">
+                    ENTERING THE ARCADE
+                </p>
+
+
+                <!-- Circular Synthwave Scene -->
+
+                <div class="sunset-scene">
+
+                    <div class="sunset-circle">
+
+                        <div class="sunset-sky">
+
+                            <div class="sunset-sun"></div>
+
+                            <!-- Palm Tree Assets -->
+
+                            <img
+                                src="assets/images/palm-trees.svg"
+                                alt=""
+                                class="palm-tree palm-tree-left">
+
+                            <img
+                                src="assets/images/palm-trees.svg"
+                                alt=""
+                                class="palm-tree palm-tree-right">
+
+                        </div>
+
+                        <div class="sunset-grid"></div>
+
+                    </div>
+
+                </div>
+
+
+                <p class="transition-message">
+                    GET READY TO PLAY
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 4. GAME MODE SELECTION SCREEN     -->
+  
+
+        <section
+            id="mode-screen"
+            class="screen mode-screen"
+            hidden>
+
+            <header class="screen-header">
+
+                <h2>CHOOSE YOUR MODE</h2>
+
+                <p>Select your opponent.</p>
+
+            </header>
+
+
+            <!-- Compact Board Preview -->
+
+            <div class="mode-board-preview" aria-hidden="true">
+
+                <span class="preview-cell preview-x">X</span>
+                <span class="preview-cell"></span>
+                <span class="preview-cell preview-o">O</span>
+
+                <span class="preview-cell"></span>
+                <span class="preview-cell preview-x">X</span>
+                <span class="preview-cell"></span>
+
+                <span class="preview-cell preview-o">O</span>
+                <span class="preview-cell"></span>
+                <span class="preview-cell"></span>
+
+            </div>
+
+
+            <!-- Mode Options -->
+
+            <div class="mode-options">
+
+                <button
+                    type="button"
+                    id="pvc-button"
+                    class="mode-card"
+                    data-mode="pvc">
+
+                    <span class="mode-symbols" aria-hidden="true">
+                        X <span>VS</span> 🤖
+                    </span>
+
+                    <span class="mode-title">
+                        PLAYER VS COMPUTER
+                    </span>
+
+                    <span class="mode-description">
+                        Challenge the machine.
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    id="pvp-button"
+                    class="mode-card"
+                    data-mode="pvp">
+
+                    <span class="mode-symbols" aria-hidden="true">
+                        X <span>VS</span> O
+                    </span>
+
+                    <span class="mode-title">
+                        PLAYER VS PLAYER
+                    </span>
+
+                    <span class="mode-description">
+                        Play with a friend.
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <!-- Navigation -->
+
+            <button
+                type="button"
+                id="mode-home-button"
+                class="btn btn-secondary home-nav-button">
+
+                <span aria-hidden="true">⌂</span>
+                HOME
+
+            </button>
+
+        </section>
+
+
+
+        <!-- 5. DIFFICULTY SELECTION MODAL     -->
+
+
+        <!-- This modal appears over the mode screen
+             when Player vs Computer is selected. -->
+
+        <div
+            id="difficulty-modal"
+            class="modal-overlay difficulty-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="difficulty-title"
+            hidden>
+
+            <div class="modal-content difficulty-modal">
+
+                <button
+                    type="button"
+                    id="close-difficulty-button"
+                    class="modal-close-button"
+                    aria-label="Close difficulty selection">
+
+                    &times;
+
+                </button>
+
+
+                <header class="modal-header">
+
+                    <h2 id="difficulty-title">
+                        DIFFICULTY
+                    </h2>
+
+                    <p>
+                        Choose your challenge.
+                    </p>
+
+                </header>
+
+
+                <!-- Difficulty Options -->
+
+                <div class="difficulty-options">
+
+                    <button
+                        type="button"
+                        class="difficulty-option difficulty-easy"
+                        data-difficulty="easy"
+                        aria-pressed="false">
+
+                        EASY
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="difficulty-option difficulty-medium selected"
+                        data-difficulty="medium"
+                        aria-pressed="true">
+
+                        MEDIUM
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="difficulty-option difficulty-hard"
+                        data-difficulty="hard"
+                        aria-pressed="false">
+
+                        HARD
+
+                    </button>
+
+                </div>
+
+
+                <!-- Three-position Selector -->
+
+                <div class="difficulty-selector">
+
+                    <span class="selector-track"></span>
+
+                    <span
+                        id="difficulty-indicator"
+                        class="selector-indicator">
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="difficulty-play-button"
+                    class="btn btn-play">
+
+                    PLAY
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- 6. GAMEPLAY SCREEN             -->
+
+        <section
+            id="game-screen"
+            class="screen game-screen"
+            hidden>
+
+
+            <!-- Game Header -->
+
+            <header class="game-screen-header">
+
+                <div class="game-heading">
+
+                    <h2>TIC TAC TOE</h2>
+
+                    <p
+                        class="game-mode-label"
+                        id="game-mode-label">
+
+                        PLAYER VS PLAYER
+
+                    </p>
+
+                </div>
+
+
+                <!-- Game Navigation Icons -->
+
+                <div class="game-header-controls">
+
+                    <button
+                        type="button"
+                        id="game-home-button"
+                        class="icon-button"
+                        aria-label="Return to home">
+
+                        ⌂
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="game-settings-button"
+                        class="icon-button"
+                        aria-label="Settings">
+
+                        ⚙
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- Player Information -->
+
+            <div class="players-container">
+
+                <div
+                    id="player-one"
+                    class="player-card active-player">
+
+                    <span class="player-symbol symbol-x">
+                        X
+                    </span>
+
+                    <h3
+                        class="player-name"
+                        id="player-one-name">
+
+                        PLAYER 1
+
+                    </h3>
+
+                    <span class="player-label">
+                        YOUR TURN
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="player-two"
+                    class="player-card">
+
+                    <span class="player-symbol symbol-o">
+                        O
+                    </span>
+
+                    <h3
+                        class="player-name"
+                        id="player-two-name">
+
+                        PLAYER 2
+
+                    </h3>
+
+                    <span class="player-label">
+                        OPPONENT
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Current Turn Indicator -->
+
+            <div
+                class="turn-indicator"
+                aria-live="polite"
+                aria-atomic="true">
+
+                <p id="turn-message">
+                    PLAYER 1'S TURN (X)
+                </p>
+
+            </div>
+
+
+            <!-- Tic-Tac-Toe Board -->
+
+            <div
+                id="game-board"
+                class="game-board"
+                role="group"
+                aria-label="Tic-Tac-Toe game board">
+
+
+                <button
+                    type="button"
+                    class="board-cell"
+                    data-cell="0"
+                    aria-label="Row 1, column 1">
+                </button>
+
+                <button
+                    type="button"
+                    class="board-cell"
+                    data-cell="1"
+                    aria-label="Row 1, column 2">
+                </button>
+
+                <button
+                    type="button"
+                    class="board-cell"
+                    data-cell="2"
+                    aria-label="Row 1, column 3">
+                </button>
+
+
+                <button
+                    type="button"
+                    class="board-cell"
+                    data-cell="3"
+                    aria-label="Row 2, column 1">
+                </button>
+
+                <button
+                    type="button"
+                    class="board-cell"
+                    data-cell="4"
+                    aria-label="Row 2, column 2">
+                </button>
+
+                <button
+                    type="button"
+                    class="board-cell"
+                    data-cell="5"
+                    aria-label="Row 2, column 3">
+                </button>
+
+
+                <button
+                    type="button"
+                    class="board-cell"
+                    data-cell="6"
+                    aria-label="Row 3, column 1">
+                </button>
+
+                <button
+                    type="button"
+                    class="board-cell"
+                    data-cell="7"
+                    aria-label="Row 3, column 2">
+                </button>
+
+                <button
+                    type="button"
+                    class="board-cell"
+                    data-cell="8"
+                    aria-label="Row 3, column 3">
+                </button>
+
+            </div>
+
+
+            <!-- Game Controls -->
+
+            <div class="game-controls">
+
+                <button
+                    type="button"
+                    id="restart-button"
+                    class="btn btn-primary">
+
+                    RESTART
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- 7. RESULT MODAL             -->
+
+
+        <!-- Reusable modal for win, loss and draw. -->
+
+        <div
+            id="result-screen"
+            class="modal-overlay result-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="result-title"
+            aria-describedby="result-message"
+            hidden>
+
+            <div class="modal-content result-content">
+
+
+                <!-- Result Icon -->
+
+                <div
+                    id="result-icon"
+                    class="result-symbol"
+                    aria-hidden="true">
+
+                    🏆
+
+                </div>
+
+
+                <!-- Result Heading -->
+
+                <header class="result-header">
+
+                    <h2 id="result-title">
+                        YOU WON!
+                    </h2>
+
+                    <p
+                        id="result-message"
+                        aria-live="polite">
+
+                        Congratulations!
+
+                    </p>
+
+                </header>
+
+
+                <!-- Result Controls -->
+
+                <div class="result-controls">
+
+                    <button
+                        type="button"
+                        id="play-again-button"
+                        class="btn btn-primary">
+
+                        PLAY AGAIN
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="home-button"
+                        class="btn btn-secondary">
+
+                        HOME
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- External JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
