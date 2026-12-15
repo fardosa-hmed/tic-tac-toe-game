@@ -1093,3 +1093,288 @@ h3 {
     }
 
 }
+
+
+/* =========================================================
+   22. UPDATED SPLASH SCREEN
+   ========================================================= */
+
+.splash-screen {
+    text-align: center;
+    gap: 28px;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(100, 20, 190, 0.35),
+            transparent 65%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(28, 8, 70, 0.97),
+            rgba(5, 5, 35, 0.98)
+        );
+
+    border: 2px solid var(--neon-pink);
+
+    box-shadow:
+        0 0 10px var(--neon-pink),
+        0 0 25px rgba(255, 39, 200, 0.55),
+        0 0 55px rgba(165, 44, 255, 0.3),
+        inset 0 0 30px rgba(165, 44, 255, 0.15);
+}
+
+.splash-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.splash-header {
+    text-align: center;
+}
+
+.splash-header .game-title {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    white-space: nowrap;
+    letter-spacing: 2px;
+}
+
+.splash-subtitle {
+    margin-top: 10px;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.splash-symbols {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    font-size: clamp(2.5rem, 7vw, 4rem);
+    font-weight: 900;
+}
+
+.splash-symbols .symbol-x {
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-cyan);
+    animation: symbol-pulse 1.5s infinite alternate;
+}
+
+.splash-symbols .symbol-o {
+    color: var(--neon-red);
+    text-shadow: var(--glow-red);
+    animation: symbol-pulse 1.5s infinite alternate;
+}
+
+.loading-container {
+    width: min(100%, 300px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.loading-label {
+    color: var(--text-white);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.loading-track {
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    border: 1px solid var(--neon-pink);
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 8px rgba(255, 39, 200, 0.4);
+}
+
+.loading-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        var(--neon-cyan),
+        var(--neon-purple),
+        var(--neon-pink)
+    );
+    box-shadow: var(--glow-pink);
+    transition: width 0.08s linear;
+}
+
+
+/* =========================================================
+   23. HOME SCREEN
+   ========================================================= */
+
+.home-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+}
+
+.home-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.home-board-preview,
+.mode-board-preview {
+    width: 155px;
+    aspect-ratio: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 5px;
+    border: 2px solid var(--neon-purple);
+    border-radius: 12px;
+    background: rgba(5, 3, 25, 0.9);
+    box-shadow: var(--glow-purple);
+}
+
+.preview-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(165, 44, 255, 0.4);
+    font-size: 1.8rem;
+    font-weight: 900;
+}
+
+.preview-x {
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-cyan);
+}
+
+.preview-o {
+    color: var(--neon-red);
+    text-shadow: var(--glow-red);
+}
+
+.home-controls {
+    width: min(100%, 300px);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* =========================================================
+   24. PALM TREE TRANSITION SCREEN
+   ========================================================= */
+
+.transition-screen {
+    text-align: center;
+    gap: 25px;
+    overflow: hidden;
+}
+
+.transition-label {
+    color: var(--neon-cyan);
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-shadow: var(--glow-cyan);
+}
+
+.transition-message {
+    color: var(--neon-pink);
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: var(--glow-pink);
+}
+
+.sunset-scene {
+    width: min(100%, 390px);
+    aspect-ratio: 1.5 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sunset-circle {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 3px solid var(--neon-pink);
+    box-shadow: var(--glow-pink);
+}
+
+.sunset-sky {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        #25105e 0%,
+        #a52cff 35%,
+        #ff426e 65%,
+        #ffb347 100%
+    );
+}
+
+.sunset-sun {
+    position: absolute;
+    width: 40%;
+    aspect-ratio: 1;
+    left: 30%;
+    top: 12%;
+    border-radius: 50%;
+    background: linear-gradient(
+        to bottom,
+        #fff3a0,
+        #ff9b45,
+        #ff426e
+    );
+    box-shadow: 0 0 30px #ffb347;
+}
+
+/* Palm images remain hidden until their asset file is available. */
+.palm-tree {
+    display: none;
+}
+
+.sunset-grid {
+    position: absolute;
+    left: -10%;
+    bottom: -30%;
+    width: 120%;
+    height: 65%;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 30px,
+            rgba(255, 39, 200, 0.9) 31px 32px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 20px,
+            rgba(255, 39, 200, 0.9) 21px 22px
+        );
+    transform: perspective(150px) rotateX(55deg);
+    transform-origin: top;
+    box-shadow: 0 -5px 20px rgba(255, 39, 200, 0.5);
+}
+
+@media (max-width: 480px) {
+    .splash-header .game-title {
+        white-space: normal;
+    }
+
+    .sunset-scene {
+        width: min(100%, 300px);
+    }
+}
+
