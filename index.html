@@ -299,6 +299,60 @@
 
         </section>
 
+        <!-- PLAYER SETUP SCREEN -->
+
+<section id="setup-screen" class="screen setup-screen" hidden>
+
+    <header class="screen-header">
+        <h2>PLAYER SETUP</h2>
+        <p>Choose your names and symbols.</p>
+    </header>
+
+    <div class="setup-players">
+
+        <div class="setup-card">
+            <label for="name-one">PLAYER 1 NAME</label>
+            <input type="text" id="name-one" maxlength="12" placeholder="PLAYER 1">
+
+            <label for="symbol-one">SYMBOL</label>
+            <select id="symbol-one">
+                <option value="X" selected>X</option>
+                <option value="O">O</option>
+                <option value="★">★</option>
+                <option value="♥">♥</option>
+                <option value="⚡">⚡</option>
+                <option value="☀">☀</option>
+                <option value="✿">✿</option>
+            </select>
+        </div>
+
+        <div class="setup-card">
+            <label for="name-two">PLAYER 2 NAME</label>
+            <input type="text" id="name-two" maxlength="12" placeholder="PLAYER 2">
+
+            <label for="symbol-two">SYMBOL</label>
+            <select id="symbol-two">
+                <option value="X">X</option>
+                <option value="O" selected>O</option>
+                <option value="★">★</option>
+                <option value="♥">♥</option>
+                <option value="⚡">⚡</option>
+                <option value="☀">☀</option>
+                <option value="✿">✿</option>
+            </select>
+        </div>
+
+    </div>
+
+    <p id="setup-error" class="setup-error" aria-live="polite"></p>
+
+    <div class="home-controls">
+        <button type="button" id="start-game-button" class="btn btn-primary">START GAME</button>
+        <button type="button" id="setup-back-button" class="btn btn-secondary">BACK</button>
+    </div>
+
+</section>
+
 
 
         <!-- 5. DIFFICULTY SELECTION MODAL     -->

@@ -1377,4 +1377,207 @@ h3 {
         width: min(100%, 300px);
     }
 }
+/* SETUP SCREEN */
 
+.setup-players {
+    width: 100%;
+    max-width: 520px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.setup-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: rgba(15, 7, 42, 0.85);
+    border: 1px solid rgba(155, 87, 255, 0.45);
+    border-radius: 14px;
+}
+
+.setup-card label {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.setup-card input,
+.setup-card select {
+    padding: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: white;
+    background: rgba(5, 3, 25, 0.9);
+    border: 1px solid var(--neon-cyan);
+    border-radius: 8px;
+}
+
+.setup-card input:disabled {
+    opacity: 0.6;
+}
+
+.setup-error {
+    min-height: 1.2em;
+    color: var(--neon-red);
+    font-weight: 700;
+    text-align: center;
+}
+
+/* GAME SCREEN EXTRAS */
+
+.round-info {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.board-cell.taken {
+    cursor: not-allowed;
+}
+
+.board-cell.win {
+    background: rgba(255, 39, 200, 0.22);
+    box-shadow: inset 0 0 20px var(--neon-pink);
+}
+
+.game-screen-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.game-header-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-button {
+    width: 44px;
+    height: 44px;
+    font-size: 1.4rem;
+    color: var(--neon-cyan);
+    background: rgba(25, 12, 59, 0.9);
+    border: 2px solid var(--neon-cyan);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* POPUPS (difficulty + result) */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    background: rgba(3, 1, 15, 0.85);
+}
+
+.modal-overlay[hidden] {
+    display: none !important;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 32px 24px;
+    text-align: center;
+    background: linear-gradient(145deg, rgba(28, 9, 64, 0.98), rgba(7, 5, 31, 0.98));
+    border: 2px solid var(--neon-pink);
+    border-radius: var(--panel-radius);
+    box-shadow: var(--glow-pink);
+}
+
+.modal-header h2 {
+    color: var(--neon-pink);
+    text-shadow: var(--glow-pink);
+    margin-bottom: 8px;
+}
+
+.modal-header p {
+    color: var(--text-muted);
+}
+
+.modal-close-button {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    font-size: 2rem;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.difficulty-options {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+}
+
+.difficulty-option {
+    flex: 1;
+    padding: 12px 6px;
+    font-family: inherit;
+    font-weight: 800;
+    color: white;
+    background: rgba(15, 7, 42, 0.85);
+    border: 2px solid var(--neon-purple);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.difficulty-option.selected {
+    color: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+.difficulty-selector {
+    position: relative;
+    width: 100%;
+    height: 10px;
+}
+
+.selector-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.selector-indicator {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: var(--neon-pink);
+    box-shadow: var(--glow-pink);
+    transition: left 0.3s ease;
+}
+
+.btn-play {
+    background: linear-gradient(135deg, #a51bff, #ed20c4);
+    border-color: #f5aaff;
+    box-shadow: 0 0 8px var(--neon-purple), 0 0 20px rgba(203, 42, 255, 0.55);
+}
+
+@media (max-width: 480px) {
+    .setup-players {
+        grid-template-columns: 1fr;
+    }
+}
