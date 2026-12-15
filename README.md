@@ -38,8 +38,8 @@ tic-tac-toe-game/
 3. Open index.html in your browser.
 
 ## Contributors
-- Developer 1: Elaine
-- Developer 2: Fardosa
+- Developer 1: Elaine Buyeke
+- Developer 2: Fardosa Hmed
 
 ## License
 To be determined.
