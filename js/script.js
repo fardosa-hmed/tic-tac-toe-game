@@ -132,6 +132,21 @@ const resultMessage = document.getElementById("result-message");
 
 const difficultyOptions = document.querySelectorAll(".difficulty-option");
 const difficultyIndicator = document.getElementById("difficulty-indicator");
+const settingsModal = document.getElementById("settings-modal");
+const settingDifficultyButtons = document.querySelectorAll("[data-setting-difficulty]");
+const settingFirstButtons = document.querySelectorAll("[data-setting-first]");
+
+const forfeitButton = document.getElementById("forfeit-button");
+const newRoundButton = document.getElementById("new-round-button");
+
+const scoreOne = document.getElementById("score-one");
+const scoreTwo = document.getElementById("score-two");
+const scoreDraws = document.getElementById("score-draws");
+const scoreNameOne = document.getElementById("score-name-one");
+const scoreNameTwo = document.getElementById("score-name-two");
+
+const playerOneLabel = playerOneCard.querySelector(".player-label");
+const playerTwoLabel = playerTwoCard.querySelector(".player-label");
 
 
 // ----- Game variables -----
@@ -169,6 +184,14 @@ const streakNeeded = {
 // Used to control the computer's thinking delay
 let computerTimer = null;
 let computerThinking = false;
+// Scores for the current match
+let scores = { player1: 0, player2: 0, draws: 0 };
+
+// Who starts each round: "alternate", 1 or 2 (changed in Settings)
+let firstPlayerSetting = "alternate";
+
+// Timer for the result popup (so Restart / New Round can cancel it)
+let resultTimer = null;
 
 // Player names and symbols (chosen on the setup screen)
 let players = [
@@ -338,6 +361,10 @@ function updatePlayerDisplay() {
 // round 2 = Player 2 (or the computer), round 3 = Player 1...
 function getStartingPlayer() {
 
+    if (firstPlayerSetting === 1 || firstPlayerSetting === 2) {
+        return firstPlayerSetting;
+    }
+
     if (roundNumber % 2 === 1) {
         return 1;
     }
@@ -352,9 +379,10 @@ function startGame() {
         return;
     }
 
-    // A brand new match: round 1 and no streak.
+    // A brand new match: round 1, no streak, scores at zero.
     roundNumber = 1;
     winStreak = 0;
+    scores = { player1: 0, player2: 0, draws: 0 };
 
     updatePlayerDisplay();
     resetBoard();
@@ -366,6 +394,7 @@ function startGame() {
 function resetBoard() {
 
     stopComputer();
+    clearTimeout(resultTimer);
 
     board = [0, 0, 0, 0, 0, 0, 0, 0, 0];
     gameOver = false;
@@ -382,14 +411,14 @@ function resetBoard() {
 
     updateTurnDisplay();
     updateRoundInfo();
+    updateScoreboard();
+    updateControls();
 
-    // If it is the computer's turn to start, let it play.
     if (gameMode === "pvc" && currentPlayer === 2) {
         computerTurn();
     }
 
 }
-
 // Starts the next round (the starting player changes).
 function nextRound() {
     roundNumber = roundNumber + 1;
@@ -405,20 +434,29 @@ function nextRound() {
 function updateTurnDisplay() {
 
     const player = players[currentPlayer - 1];
+    const turnBox = document.querySelector(".turn-indicator");
 
-    turnMessage.textContent = player.name + "'S TURN (" + player.symbol + ")";
+    turnBox.classList.remove("round-over");
 
-    // Highlight the card of the player whose turn it is.
+    if (gameMode === "pvc" && currentPlayer === 2) {
+        turnMessage.textContent = player.name + " IS THINKING...";
+    } else {
+        turnMessage.textContent = player.name + "'S TURN (" + player.symbol + ")";
+    }
+
     if (currentPlayer === 1) {
         playerOneCard.classList.add("active-player");
         playerTwoCard.classList.remove("active-player");
+        playerOneLabel.textContent = "YOUR TURN";
+        playerTwoLabel.textContent = "WAITING";
     } else {
         playerTwoCard.classList.add("active-player");
         playerOneCard.classList.remove("active-player");
+        playerOneLabel.textContent = "WAITING";
+        playerTwoLabel.textContent = (gameMode === "pvc") ? "THINKING..." : "YOUR TURN";
     }
 
 }
-
 function updateRoundInfo() {
 
     let text = "ROUND " + roundNumber;
@@ -713,48 +751,89 @@ function stopComputer() {
 // ENDING A ROUND
 // =========================================================
 
-function endRound(result, winningLine) {
+// winnerNumber and forfeited are optional. Normal calls work unchanged.
+function endRound(result, winningLine, winnerNumber, forfeited) {
 
     gameOver = true;
+    stopComputer();
+
+    if (winnerNumber === undefined) {
+        winnerNumber = currentPlayer;
+    }
+
+    let turnBanner = "";
 
     if (result === "win") {
 
-        // Highlight the three winning cells.
-        for (let i = 0; i < winningLine.length; i++) {
-            boardCells[winningLine[i]].classList.add("win");
+        if (winningLine !== null && winningLine !== undefined) {
+            for (let i = 0; i < winningLine.length; i++) {
+                boardCells[winningLine[i]].classList.add("win");
+            }
         }
 
-        const winner = players[currentPlayer - 1];
+        const winner = players[winnerNumber - 1];
+        const loser = players[2 - winnerNumber];
 
-        resultIcon.textContent = "🏆";
-        resultTitle.textContent = winner.name + " WINS!";
-        resultMessage.textContent = "Three " + winner.symbol + " in a row. Well played!";
+        let reason = "Three " + winner.symbol + " in a row. Well played!";
 
-        // Win streak (Player vs Computer only)
+        if (forfeited === true) {
+            reason = loser.name + " forfeited the round.";
+        }
+
+        if (winnerNumber === 1) {
+            scores.player1 = scores.player1 + 1;
+            playerOneLabel.textContent = "WINNER";
+            playerTwoLabel.textContent = "LOSER";
+        } else {
+            scores.player2 = scores.player2 + 1;
+            playerOneLabel.textContent = "LOSER";
+            playerTwoLabel.textContent = "WINNER";
+        }
+
         if (gameMode === "pvc") {
 
-            if (currentPlayer === 1) {
+            if (winnerNumber === 1) {
 
                 winStreak = winStreak + 1;
-                resultMessage.textContent = "Win streak: " + winStreak + ".";
 
-                // Warn the player when the computer gets smarter.
+                resultIcon.textContent = "🏆";
+                resultTitle.textContent = "YOU WIN!";
+                resultMessage.textContent = reason + " Win streak: " + winStreak + ".";
+
                 if (winStreak === streakNeeded[difficulty] && winStreak > 0) {
                     resultMessage.textContent = resultMessage.textContent +
                         " The computer is now playing smart!";
                 }
 
+                turnBanner = "ROUND OVER - YOU WIN!";
+
             } else {
 
                 winStreak = 0;
+
                 resultIcon.textContent = "🤖";
-                resultMessage.textContent = "The computer wins. Your win streak is reset to 0.";
+                resultTitle.textContent = "YOU LOSE!";
+                resultMessage.textContent = reason + " Your win streak is reset to 0.";
+
+                turnBanner = "ROUND OVER - YOU LOSE!";
 
             }
+
+        } else {
+
+            resultIcon.textContent = "🏆";
+            resultTitle.textContent = winner.name + " WINS!";
+            resultMessage.textContent = reason;
+
+            turnBanner = "ROUND OVER - " + winner.name + " WINS!";
 
         }
 
     } else {
+
+        scores.draws = scores.draws + 1;
+        playerOneLabel.textContent = "DRAW";
+        playerTwoLabel.textContent = "DRAW";
 
         resultIcon.textContent = "🤝";
         resultTitle.textContent = "IT'S A DRAW!";
@@ -765,17 +844,27 @@ function endRound(result, winningLine) {
                 " Your win streak stays at " + winStreak + ".";
         }
 
+        turnBanner = "ROUND OVER - IT'S A DRAW!";
+
     }
 
+    // Tell the players the round is over.
+    turnMessage.textContent = turnBanner;
+    document.querySelector(".turn-indicator").classList.add("round-over");
+    playerOneCard.classList.remove("active-player");
+    playerTwoCard.classList.remove("active-player");
+
+    updateScoreboard();
     updateRoundInfo();
+    updateControls();
 
     // Wait a moment so players can see the winning line.
-    setTimeout(function() {
+    clearTimeout(resultTimer);
+    resultTimer = setTimeout(function() {
         resultScreen.hidden = false;
     }, 800);
 
 }
-
 
 // =========================================================
 // BUTTONS
@@ -788,13 +877,19 @@ document.getElementById("setup-back-button").addEventListener("click", function(
 });
 
 // Restart = replay the current round from the beginning.
-document.getElementById("restart-button").addEventListener("click", resetBoard);
+document.getElementById("restart-button").addEventListener("click", restartMatch);
+document.getElementById("forfeit-button").addEventListener("click", forfeitRound);
+document.getElementById("new-round-button").addEventListener("click", nextRound);
+document.getElementById("view-board-button").addEventListener("click", function() {
+    resultScreen.hidden = true;
+});
 
 // Play again = next round (the starting player alternates).
 document.getElementById("play-again-button").addEventListener("click", nextRound);
 
 function goHome() {
     stopComputer();
+    clearTimeout(resultTimer); 
     resultScreen.hidden = true;
     showScreen(homeScreen);
 }
@@ -803,7 +898,159 @@ document.getElementById("home-button").addEventListener("click", goHome);
 document.getElementById("game-home-button").addEventListener("click", goHome);
 document.getElementById("mode-home-button").addEventListener("click", goHome);
 
+// =========================================================
+// SCOREBOARD AND CONTROLS
+// =========================================================
 
+function updateScoreboard() {
+
+    scoreNameOne.textContent = players[0].name;
+    scoreNameTwo.textContent = players[1].name;
+
+    scoreOne.textContent = scores.player1;
+    scoreTwo.textContent = scores.player2;
+    scoreDraws.textContent = scores.draws;
+
+}
+
+// Forfeit only works during a round, New Round only after one.
+function updateControls() {
+
+    forfeitButton.disabled = gameOver;
+    newRoundButton.disabled = !gameOver;
+
+}
+
+
+// =========================================================
+// FORFEIT AND RESTART MATCH
+// =========================================================
+
+function forfeitRound() {
+
+    if (gameOver === true) {
+        return;
+    }
+
+    // Player vs Computer: the human (player 1) forfeits.
+    // Player vs Player: the player whose turn it is forfeits.
+    let forfeiter = currentPlayer;
+
+    if (gameMode === "pvc") {
+        forfeiter = 1;
+    }
+
+    const sure = confirm(players[forfeiter - 1].name + " will forfeit this round. Continue?");
+
+    if (sure === false) {
+        return;
+    }
+
+    const winner = (forfeiter === 1) ? 2 : 1;
+
+    endRound("win", null, winner, true);
+
+}
+
+// Restart = a fresh match: scores, streak and round number reset.
+function restartMatch() {
+
+    const movesMade = board.some(function(value) {
+        return value !== 0;
+    });
+
+    const somethingToLose =
+        (scores.player1 + scores.player2 + scores.draws > 0) ||
+        (gameOver === false && movesMade === true);
+
+    if (somethingToLose === true) {
+
+        const sure = confirm("Restart the match? Scores and round number will be reset.");
+
+        if (sure === false) {
+            return;
+        }
+
+    }
+
+    roundNumber = 1;
+    winStreak = 0;
+    scores = { player1: 0, player2: 0, draws: 0 };
+
+    resetBoard();
+
+}
+
+
+// =========================================================
+// SETTINGS
+// =========================================================
+
+function updateSettingsDisplay() {
+
+    settingDifficultyButtons.forEach(function(button) {
+
+        const chosen = button.getAttribute("data-setting-difficulty") === difficulty;
+
+        button.classList.toggle("selected", chosen);
+        button.setAttribute("aria-pressed", chosen ? "true" : "false");
+
+    });
+
+    settingFirstButtons.forEach(function(button) {
+
+        const chosen = button.getAttribute("data-setting-first") === String(firstPlayerSetting);
+
+        button.classList.toggle("selected", chosen);
+        button.setAttribute("aria-pressed", chosen ? "true" : "false");
+
+    });
+
+}
+
+function openSettings() {
+    updateSettingsDisplay();
+    settingsModal.hidden = false;
+}
+
+function closeSettings() {
+    settingsModal.hidden = true;
+}
+
+settingDifficultyButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+        difficulty = button.getAttribute("data-setting-difficulty");
+        updateSettingsDisplay();
+        updateDifficultyDisplay();   // keeps the Player vs Computer popup in sync
+        updateRoundInfo();
+    });
+});
+
+settingFirstButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+        const value = button.getAttribute("data-setting-first");
+        firstPlayerSetting = (value === "alternate") ? "alternate" : Number(value);
+        updateSettingsDisplay();
+    });
+});
+
+document.getElementById("settings-button").addEventListener("click", openSettings);
+document.getElementById("game-settings-button").addEventListener("click", openSettings);
+document.getElementById("close-settings-button").addEventListener("click", closeSettings);
+document.getElementById("settings-done-button").addEventListener("click", closeSettings);
+
+// Click the dark background or press Escape to close.
+settingsModal.addEventListener("click", function(event) {
+    if (event.target === settingsModal) {
+        closeSettings();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && settingsModal.hidden === false) {
+        closeSettings();
+    }
+});
 /* =========================================================
    5. START THE GAME WHEN THE PAGE LOADS
    ========================================================= */

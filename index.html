@@ -566,6 +566,24 @@
 
             </div>
 
+            <!-- Scoreboard -->
+<div class="scoreboard" aria-label="Scoreboard">
+    <div class="score-item">
+        <span class="score-label" id="score-name-one">PLAYER 1</span>
+        <strong id="score-one">0</strong>
+    </div>
+    <div class="score-item">
+        <span class="score-label">DRAWS</span>
+        <strong id="score-draws">0</strong>
+    </div>
+    <div class="score-item">
+        <span class="score-label" id="score-name-two">PLAYER 2</span>
+        <strong id="score-two">0</strong>
+    </div>
+</div>
+
+<p id="round-info" class="round-info"></p>
+
 
             <!-- Current Turn Indicator -->
 
@@ -661,16 +679,9 @@
             <!-- Game Controls -->
 
             <div class="game-controls">
-
-                <button
-                    type="button"
-                    id="restart-button"
-                    class="btn btn-primary">
-
-                    RESTART
-
-                </button>
-
+                <button type="button" id="forfeit-button" class="btn btn-secondary">FORFEIT</button>
+                <button type="button" id="new-round-button" class="btn btn-secondary" disabled>NEW ROUND</button>
+                <button type="button" id="restart-button" class="btn btn-primary">RESTART MATCH</button>
             </div>
 
         </section>
@@ -746,11 +757,49 @@
 
                     </button>
 
+                    <button type="button" id="view-board-button" class="btn btn-secondary">VIEW BOARD</button>
+
                 </div>
 
             </div>
 
         </div>
+
+        <!-- SETTINGS MODAL -->
+<div id="settings-modal" class="modal-overlay" role="dialog"
+aria-modal="true" aria-labelledby="settings-title" hidden>
+
+<div class="modal-content settings-modal">
+
+   <button type="button" id="close-settings-button"
+           class="modal-close-button" aria-label="Close settings">&times;</button>
+
+   <header class="modal-header">
+       <h2 id="settings-title">SETTINGS</h2>
+       <p>Changes apply straight away.</p>
+   </header>
+
+   <div class="settings-group">
+       <p class="settings-label">COMPUTER DIFFICULTY</p>
+       <div class="difficulty-options">
+           <button type="button" class="settings-option" data-setting-difficulty="easy">EASY</button>
+           <button type="button" class="settings-option" data-setting-difficulty="medium">MEDIUM</button>
+           <button type="button" class="settings-option" data-setting-difficulty="hard">HARD</button>
+       </div>
+   </div>
+
+   <div class="settings-group">
+       <p class="settings-label">WHO STARTS EACH ROUND</p>
+       <div class="difficulty-options">
+           <button type="button" class="settings-option" data-setting-first="alternate">TAKE TURNS</button>
+           <button type="button" class="settings-option" data-setting-first="1">PLAYER 1</button>
+           <button type="button" class="settings-option" data-setting-first="2">PLAYER 2</button>
+       </div>
+   </div>
+
+   <button type="button" id="settings-done-button" class="btn btn-play">DONE</button>
+</div>
+</div>
 
     </main>
 
