@@ -1667,3 +1667,141 @@ h3 {
     border-color: var(--neon-cyan);
     box-shadow: var(--glow-cyan);
 }
+/* =========================================================
+   REQUIREMENT 05 — STATISTICS AND MATCH HISTORY
+   ========================================================= */
+
+.statistics-modal {
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.statistics-player-selector {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.statistics-player-selector label {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.statistics-player-selector select {
+    width: 100%;
+    padding: 12px;
+    color: white;
+    background: rgba(5, 3, 25, 0.95);
+    border: 1px solid var(--neon-cyan);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.statistics-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 8px;
+    background: rgba(15, 7, 42, 0.85);
+    border: 1px solid rgba(155, 87, 255, 0.45);
+    border-radius: 12px;
+}
+
+.stat-card span {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.stat-card strong {
+    color: var(--neon-cyan);
+    font-size: 1.8rem;
+    text-shadow: var(--glow-cyan);
+}
+
+.history-section {
+    width: 100%;
+    text-align: left;
+}
+
+.history-section h3 {
+    margin-bottom: 12px;
+    color: var(--neon-pink);
+    font-size: 1rem;
+    text-shadow: 0 0 8px rgba(255, 39, 200, 0.4);
+}
+
+#match-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.history-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    background: rgba(15, 7, 42, 0.85);
+    border: 1px solid rgba(155, 87, 255, 0.35);
+    border-radius: 10px;
+}
+
+.history-result {
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.history-result.win {
+    color: var(--neon-green);
+}
+
+.history-result.loss {
+    color: var(--neon-red);
+}
+
+.history-result.draw {
+    color: var(--neon-yellow);
+}
+
+.history-details,
+.history-date {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.history-empty {
+    color: var(--text-muted);
+    text-align: center;
+    padding: 18px 8px;
+}
+
+@media (max-width: 480px) {
+    .statistics-modal {
+        padding: 28px 16px;
+    }
+
+    .stat-card {
+        padding: 12px 6px;
+    }
+}
+
+/* Hide the explanatory description in the result popup.
+   Keep the result icon, heading and buttons visible. */
+
+#result-message {
+    display: none;
+}

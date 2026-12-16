@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,8 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-        content="Play the classic Tic-Tac-Toe game with a friend or against the computer.">
+    <meta name="description" content="Play the classic Tic-Tac-Toe game with a friend or against the computer.">
 
     <title>Tic-Tac-Toe | Neon Arcade</title>
 
@@ -19,9 +17,9 @@
 
     <main class="game-container">
 
-        
+
         <!-- 1. SPLASH SCREEN -->
-        
+
 
         <section id="splash-screen" class="screen splash-screen">
 
@@ -37,7 +35,7 @@
                     </h1>
 
                     <p class="splash-subtitle">
-                        
+
                     </p>
                 </header>
 
@@ -53,18 +51,10 @@
                         LOADING GAME...
                     </p>
 
-                    <div
-                        class="loading-track"
-                        role="progressbar"
-                        aria-label="Game loading progress"
-                        aria-valuemin="0"
-                        aria-valuemax="100"
-                        aria-valuenow="0"
-                        id="loading-progress">
+                    <div class="loading-track" role="progressbar" aria-label="Game loading progress" aria-valuemin="0"
+                        aria-valuemax="100" aria-valuenow="0" id="loading-progress">
 
-                        <div
-                            class="loading-fill"
-                            id="loading-fill">
+                        <div class="loading-fill" id="loading-fill">
                         </div>
 
                     </div>
@@ -77,10 +67,7 @@
 
         <!-- 2. HOME SCREEN -->
 
-        <section
-            id="home-screen"
-            class="screen home-screen"
-            hidden>
+        <section id="home-screen" class="screen home-screen" hidden>
 
             <div class="home-content">
 
@@ -120,23 +107,17 @@
 
                 <div class="home-controls">
 
-                    <button
-                        type="button"
-                        id="start-button"
-                        class="btn btn-primary">
-
+                    <button type="button" id="start-button" class="btn btn-primary">
                         PLAY
-
                     </button>
 
-                    <button
-                        type="button"
-                        id="settings-button"
-                        class="btn btn-secondary">
+                    <button type="button" id="statistics-button" class="btn btn-secondary">
+                        STATISTICS
+                    </button>
 
+                    <button type="button" id="settings-button" class="btn btn-secondary">
                         <span aria-hidden="true">⚙</span>
                         SETTINGS
-
                     </button>
 
                 </div>
@@ -149,10 +130,7 @@
         <!-- 3. PALM TREE TRANSITION SCREEN    -->
 
 
-        <section
-            id="transition-screen"
-            class="screen transition-screen"
-            hidden>
+        <section id="transition-screen" class="screen transition-screen" hidden>
 
             <div class="transition-content">
 
@@ -173,15 +151,9 @@
 
                             <!-- Palm Tree Assets -->
 
-                            <img
-                                src="assets/images/palm-trees.svg"
-                                alt=""
-                                class="palm-tree palm-tree-left">
+                            <img src="assets/images/palm-trees.svg" alt="" class="palm-tree palm-tree-left">
 
-                            <img
-                                src="assets/images/palm-trees.svg"
-                                alt=""
-                                class="palm-tree palm-tree-right">
+                            <img src="assets/images/palm-trees.svg" alt="" class="palm-tree palm-tree-right">
 
                         </div>
 
@@ -202,12 +174,9 @@
 
 
         <!-- 4. GAME MODE SELECTION SCREEN     -->
-  
 
-        <section
-            id="mode-screen"
-            class="screen mode-screen"
-            hidden>
+
+        <section id="mode-screen" class="screen mode-screen" hidden>
 
             <header class="screen-header">
 
@@ -241,11 +210,7 @@
 
             <div class="mode-options">
 
-                <button
-                    type="button"
-                    id="pvc-button"
-                    class="mode-card"
-                    data-mode="pvc">
+                <button type="button" id="pvc-button" class="mode-card" data-mode="pvc">
 
                     <span class="mode-symbols" aria-hidden="true">
                         X <span>VS</span> 🤖
@@ -262,11 +227,7 @@
                 </button>
 
 
-                <button
-                    type="button"
-                    id="pvp-button"
-                    class="mode-card"
-                    data-mode="pvp">
+                <button type="button" id="pvp-button" class="mode-card" data-mode="pvp">
 
                     <span class="mode-symbols" aria-hidden="true">
                         X <span>VS</span> O
@@ -287,10 +248,7 @@
 
             <!-- Navigation -->
 
-            <button
-                type="button"
-                id="mode-home-button"
-                class="btn btn-secondary home-nav-button">
+            <button type="button" id="mode-home-button" class="btn btn-secondary home-nav-button">
 
                 <span aria-hidden="true">⌂</span>
                 HOME
@@ -301,57 +259,57 @@
 
         <!-- PLAYER SETUP SCREEN -->
 
-<section id="setup-screen" class="screen setup-screen" hidden>
+        <section id="setup-screen" class="screen setup-screen" hidden>
 
-    <header class="screen-header">
-        <h2>PLAYER SETUP</h2>
-        <p>Choose your names and symbols.</p>
-    </header>
+            <header class="screen-header">
+                <h2>PLAYER SETUP</h2>
+                <p>Choose your names and symbols.</p>
+            </header>
 
-    <div class="setup-players">
+            <div class="setup-players">
 
-        <div class="setup-card">
-            <label for="name-one">PLAYER 1 NAME</label>
-            <input type="text" id="name-one" maxlength="12" placeholder="PLAYER 1">
+                <div class="setup-card">
+                    <label for="name-one">PLAYER 1 NAME</label>
+                    <input type="text" id="name-one" maxlength="12" placeholder="PLAYER 1">
 
-            <label for="symbol-one">SYMBOL</label>
-            <select id="symbol-one">
-                <option value="X" selected>X</option>
-                <option value="O">O</option>
-                <option value="★">★</option>
-                <option value="♥">♥</option>
-                <option value="⚡">⚡</option>
-                <option value="☀">☀</option>
-                <option value="✿">✿</option>
-            </select>
-        </div>
+                    <label for="symbol-one">SYMBOL</label>
+                    <select id="symbol-one">
+                        <option value="X" selected>X</option>
+                        <option value="O">O</option>
+                        <option value="★">★</option>
+                        <option value="♥">♥</option>
+                        <option value="⚡">⚡</option>
+                        <option value="☀">☀</option>
+                        <option value="✿">✿</option>
+                    </select>
+                </div>
 
-        <div class="setup-card">
-            <label for="name-two">PLAYER 2 NAME</label>
-            <input type="text" id="name-two" maxlength="12" placeholder="PLAYER 2">
+                <div class="setup-card">
+                    <label for="name-two">PLAYER 2 NAME</label>
+                    <input type="text" id="name-two" maxlength="12" placeholder="PLAYER 2">
 
-            <label for="symbol-two">SYMBOL</label>
-            <select id="symbol-two">
-                <option value="X">X</option>
-                <option value="O" selected>O</option>
-                <option value="★">★</option>
-                <option value="♥">♥</option>
-                <option value="⚡">⚡</option>
-                <option value="☀">☀</option>
-                <option value="✿">✿</option>
-            </select>
-        </div>
+                    <label for="symbol-two">SYMBOL</label>
+                    <select id="symbol-two">
+                        <option value="X">X</option>
+                        <option value="O" selected>O</option>
+                        <option value="★">★</option>
+                        <option value="♥">♥</option>
+                        <option value="⚡">⚡</option>
+                        <option value="☀">☀</option>
+                        <option value="✿">✿</option>
+                    </select>
+                </div>
 
-    </div>
+            </div>
 
-    <p id="setup-error" class="setup-error" aria-live="polite"></p>
+            <p id="setup-error" class="setup-error" aria-live="polite"></p>
 
-    <div class="home-controls">
-        <button type="button" id="start-game-button" class="btn btn-primary">START GAME</button>
-        <button type="button" id="setup-back-button" class="btn btn-secondary">BACK</button>
-    </div>
+            <div class="home-controls">
+                <button type="button" id="start-game-button" class="btn btn-primary">START GAME</button>
+                <button type="button" id="setup-back-button" class="btn btn-secondary">BACK</button>
+            </div>
 
-</section>
+        </section>
 
 
 
@@ -361,20 +319,12 @@
         <!-- This modal appears over the mode screen
              when Player vs Computer is selected. -->
 
-        <div
-            id="difficulty-modal"
-            class="modal-overlay difficulty-overlay"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="difficulty-title"
-            hidden>
+        <div id="difficulty-modal" class="modal-overlay difficulty-overlay" role="dialog" aria-modal="true"
+            aria-labelledby="difficulty-title" hidden>
 
             <div class="modal-content difficulty-modal">
 
-                <button
-                    type="button"
-                    id="close-difficulty-button"
-                    class="modal-close-button"
+                <button type="button" id="close-difficulty-button" class="modal-close-button"
                     aria-label="Close difficulty selection">
 
                     &times;
@@ -399,30 +349,21 @@
 
                 <div class="difficulty-options">
 
-                    <button
-                        type="button"
-                        class="difficulty-option difficulty-easy"
-                        data-difficulty="easy"
+                    <button type="button" class="difficulty-option difficulty-easy" data-difficulty="easy"
                         aria-pressed="false">
 
                         EASY
 
                     </button>
 
-                    <button
-                        type="button"
-                        class="difficulty-option difficulty-medium selected"
-                        data-difficulty="medium"
+                    <button type="button" class="difficulty-option difficulty-medium selected" data-difficulty="medium"
                         aria-pressed="true">
 
                         MEDIUM
 
                     </button>
 
-                    <button
-                        type="button"
-                        class="difficulty-option difficulty-hard"
-                        data-difficulty="hard"
+                    <button type="button" class="difficulty-option difficulty-hard" data-difficulty="hard"
                         aria-pressed="false">
 
                         HARD
@@ -438,18 +379,13 @@
 
                     <span class="selector-track"></span>
 
-                    <span
-                        id="difficulty-indicator"
-                        class="selector-indicator">
+                    <span id="difficulty-indicator" class="selector-indicator">
                     </span>
 
                 </div>
 
 
-                <button
-                    type="button"
-                    id="difficulty-play-button"
-                    class="btn btn-play">
+                <button type="button" id="difficulty-play-button" class="btn btn-play">
 
                     PLAY
 
@@ -461,10 +397,7 @@
 
         <!-- 6. GAMEPLAY SCREEN             -->
 
-        <section
-            id="game-screen"
-            class="screen game-screen"
-            hidden>
+        <section id="game-screen" class="screen game-screen" hidden>
 
 
             <!-- Game Header -->
@@ -475,9 +408,7 @@
 
                     <h2>TIC TAC TOE</h2>
 
-                    <p
-                        class="game-mode-label"
-                        id="game-mode-label">
+                    <p class="game-mode-label" id="game-mode-label">
 
                         PLAYER VS PLAYER
 
@@ -490,21 +421,13 @@
 
                 <div class="game-header-controls">
 
-                    <button
-                        type="button"
-                        id="game-home-button"
-                        class="icon-button"
-                        aria-label="Return to home">
+                    <button type="button" id="game-home-button" class="icon-button" aria-label="Return to home">
 
                         ⌂
 
                     </button>
 
-                    <button
-                        type="button"
-                        id="game-settings-button"
-                        class="icon-button"
-                        aria-label="Settings">
+                    <button type="button" id="game-settings-button" class="icon-button" aria-label="Settings">
 
                         ⚙
 
@@ -519,17 +442,13 @@
 
             <div class="players-container">
 
-                <div
-                    id="player-one"
-                    class="player-card active-player">
+                <div id="player-one" class="player-card active-player">
 
                     <span class="player-symbol symbol-x">
                         X
                     </span>
 
-                    <h3
-                        class="player-name"
-                        id="player-one-name">
+                    <h3 class="player-name" id="player-one-name">
 
                         PLAYER 1
 
@@ -542,17 +461,13 @@
                 </div>
 
 
-                <div
-                    id="player-two"
-                    class="player-card">
+                <div id="player-two" class="player-card">
 
                     <span class="player-symbol symbol-o">
                         O
                     </span>
 
-                    <h3
-                        class="player-name"
-                        id="player-two-name">
+                    <h3 class="player-name" id="player-two-name">
 
                         PLAYER 2
 
@@ -567,30 +482,27 @@
             </div>
 
             <!-- Scoreboard -->
-<div class="scoreboard" aria-label="Scoreboard">
-    <div class="score-item">
-        <span class="score-label" id="score-name-one">PLAYER 1</span>
-        <strong id="score-one">0</strong>
-    </div>
-    <div class="score-item">
-        <span class="score-label">DRAWS</span>
-        <strong id="score-draws">0</strong>
-    </div>
-    <div class="score-item">
-        <span class="score-label" id="score-name-two">PLAYER 2</span>
-        <strong id="score-two">0</strong>
-    </div>
-</div>
+            <div class="scoreboard" aria-label="Scoreboard">
+                <div class="score-item">
+                    <span class="score-label" id="score-name-one">PLAYER 1</span>
+                    <strong id="score-one">0</strong>
+                </div>
+                <div class="score-item">
+                    <span class="score-label">DRAWS</span>
+                    <strong id="score-draws">0</strong>
+                </div>
+                <div class="score-item">
+                    <span class="score-label" id="score-name-two">PLAYER 2</span>
+                    <strong id="score-two">0</strong>
+                </div>
+            </div>
 
-<p id="round-info" class="round-info"></p>
+            <p id="round-info" class="round-info"></p>
 
 
             <!-- Current Turn Indicator -->
 
-            <div
-                class="turn-indicator"
-                aria-live="polite"
-                aria-atomic="true">
+            <div class="turn-indicator" aria-live="polite" aria-atomic="true">
 
                 <p id="turn-message">
                     PLAYER 1'S TURN (X)
@@ -601,76 +513,36 @@
 
             <!-- Tic-Tac-Toe Board -->
 
-            <div
-                id="game-board"
-                class="game-board"
-                role="group"
-                aria-label="Tic-Tac-Toe game board">
+            <div id="game-board" class="game-board" role="group" aria-label="Tic-Tac-Toe game board">
 
 
-                <button
-                    type="button"
-                    class="board-cell"
-                    data-cell="0"
-                    aria-label="Row 1, column 1">
+                <button type="button" class="board-cell" data-cell="0" aria-label="Row 1, column 1">
                 </button>
 
-                <button
-                    type="button"
-                    class="board-cell"
-                    data-cell="1"
-                    aria-label="Row 1, column 2">
+                <button type="button" class="board-cell" data-cell="1" aria-label="Row 1, column 2">
                 </button>
 
-                <button
-                    type="button"
-                    class="board-cell"
-                    data-cell="2"
-                    aria-label="Row 1, column 3">
+                <button type="button" class="board-cell" data-cell="2" aria-label="Row 1, column 3">
                 </button>
 
 
-                <button
-                    type="button"
-                    class="board-cell"
-                    data-cell="3"
-                    aria-label="Row 2, column 1">
+                <button type="button" class="board-cell" data-cell="3" aria-label="Row 2, column 1">
                 </button>
 
-                <button
-                    type="button"
-                    class="board-cell"
-                    data-cell="4"
-                    aria-label="Row 2, column 2">
+                <button type="button" class="board-cell" data-cell="4" aria-label="Row 2, column 2">
                 </button>
 
-                <button
-                    type="button"
-                    class="board-cell"
-                    data-cell="5"
-                    aria-label="Row 2, column 3">
+                <button type="button" class="board-cell" data-cell="5" aria-label="Row 2, column 3">
                 </button>
 
 
-                <button
-                    type="button"
-                    class="board-cell"
-                    data-cell="6"
-                    aria-label="Row 3, column 1">
+                <button type="button" class="board-cell" data-cell="6" aria-label="Row 3, column 1">
                 </button>
 
-                <button
-                    type="button"
-                    class="board-cell"
-                    data-cell="7"
-                    aria-label="Row 3, column 2">
+                <button type="button" class="board-cell" data-cell="7" aria-label="Row 3, column 2">
                 </button>
 
-                <button
-                    type="button"
-                    class="board-cell"
-                    data-cell="8"
-                    aria-label="Row 3, column 3">
+                <button type="button" class="board-cell" data-cell="8" aria-label="Row 3, column 3">
                 </button>
 
             </div>
@@ -692,24 +564,15 @@
 
         <!-- Reusable modal for win, loss and draw. -->
 
-        <div
-            id="result-screen"
-            class="modal-overlay result-overlay"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="result-title"
-            aria-describedby="result-message"
-            hidden>
+        <div id="result-screen" class="modal-overlay result-overlay" role="dialog" aria-modal="true"
+            aria-labelledby="result-title" aria-describedby="result-message" hidden>
 
             <div class="modal-content result-content">
 
 
                 <!-- Result Icon -->
 
-                <div
-                    id="result-icon"
-                    class="result-symbol"
-                    aria-hidden="true">
+                <div id="result-icon" class="result-symbol" aria-hidden="true">
 
                     🏆
 
@@ -724,9 +587,7 @@
                         YOU WON!
                     </h2>
 
-                    <p
-                        id="result-message"
-                        aria-live="polite">
+                    <p id="result-message" aria-live="polite">
 
                         Congratulations!
 
@@ -739,26 +600,21 @@
 
                 <div class="result-controls">
 
-                    <button
-                        type="button"
-                        id="play-again-button"
-                        class="btn btn-primary">
+                    <button type="button" id="play-again-button" class="btn btn-primary">
 
                         PLAY AGAIN
 
                     </button>
 
-                    <button
-                        type="button"
-                        id="home-button"
-                        class="btn btn-secondary">
+                    <button type="button" id="home-button" class="btn btn-secondary">
 
                         HOME
 
                     </button>
 
-                    <button type="button" id="view-board-button" class="btn btn-secondary">VIEW BOARD</button>
-
+                    <button type="button" id="view-board-button" class="btn btn-secondary">
+                        VIEW STATISTICS
+                    </button>
                 </div>
 
             </div>
@@ -766,40 +622,117 @@
         </div>
 
         <!-- SETTINGS MODAL -->
-<div id="settings-modal" class="modal-overlay" role="dialog"
-aria-modal="true" aria-labelledby="settings-title" hidden>
+        <div id="settings-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title"
+            hidden>
 
-<div class="modal-content settings-modal">
+            <div class="modal-content settings-modal">
 
-   <button type="button" id="close-settings-button"
-           class="modal-close-button" aria-label="Close settings">&times;</button>
+                <button type="button" id="close-settings-button" class="modal-close-button"
+                    aria-label="Close settings">&times;</button>
 
-   <header class="modal-header">
-       <h2 id="settings-title">SETTINGS</h2>
-       <p>Changes apply straight away.</p>
-   </header>
+                <header class="modal-header">
+                    <h2 id="settings-title">SETTINGS</h2>
+                    <p>Changes apply straight away.</p>
+                </header>
 
-   <div class="settings-group">
-       <p class="settings-label">COMPUTER DIFFICULTY</p>
-       <div class="difficulty-options">
-           <button type="button" class="settings-option" data-setting-difficulty="easy">EASY</button>
-           <button type="button" class="settings-option" data-setting-difficulty="medium">MEDIUM</button>
-           <button type="button" class="settings-option" data-setting-difficulty="hard">HARD</button>
-       </div>
-   </div>
+                <div class="settings-group">
+                    <p class="settings-label">COMPUTER DIFFICULTY</p>
+                    <div class="difficulty-options">
+                        <button type="button" class="settings-option" data-setting-difficulty="easy">EASY</button>
+                        <button type="button" class="settings-option" data-setting-difficulty="medium">MEDIUM</button>
+                        <button type="button" class="settings-option" data-setting-difficulty="hard">HARD</button>
+                    </div>
+                </div>
 
-   <div class="settings-group">
-       <p class="settings-label">WHO STARTS EACH ROUND</p>
-       <div class="difficulty-options">
-           <button type="button" class="settings-option" data-setting-first="alternate">TAKE TURNS</button>
-           <button type="button" class="settings-option" data-setting-first="1">PLAYER 1</button>
-           <button type="button" class="settings-option" data-setting-first="2">PLAYER 2</button>
-       </div>
-   </div>
+                <div class="settings-group">
+                    <p class="settings-label">WHO STARTS EACH ROUND</p>
+                    <div class="difficulty-options">
+                        <button type="button" class="settings-option" data-setting-first="alternate">TAKE TURNS</button>
+                        <button type="button" class="settings-option" data-setting-first="1">PLAYER 1</button>
+                        <button type="button" class="settings-option" data-setting-first="2">PLAYER 2</button>
+                    </div>
+                </div>
 
-   <button type="button" id="settings-done-button" class="btn btn-play">DONE</button>
-</div>
-</div>
+                <button type="button" id="settings-done-button" class="btn btn-play">DONE</button>
+            </div>
+        </div>
+
+        <!-- STATISTICS AND MATCH HISTORY MODAL -->
+
+        <div id="statistics-modal" class="modal-overlay" role="dialog" aria-modal="true"
+            aria-labelledby="statistics-title" hidden>
+
+            <div class="modal-content statistics-modal">
+
+                <button type="button" id="close-statistics-button" class="modal-close-button"
+                    aria-label="Close statistics">
+                    &times;
+                </button>
+
+                <header class="modal-header">
+                    <h2 id="statistics-title">PLAYER STATISTICS</h2>
+                    <p>Your lifetime arcade record.</p>
+                </header>
+
+                <!-- Individual player selection -->
+
+                <div class="statistics-player-selector">
+                    <label for="statistics-player-select">
+                        SELECT PLAYER
+                    </label>
+
+                    <select id="statistics-player-select">
+                        <option value="">Choose a player</option>
+                    </select>
+                </div>
+
+                <!-- Lifetime statistics -->
+
+                <div class="statistics-grid">
+
+                    <div class="stat-card">
+                        <span>WINS</span>
+                        <strong id="stat-wins">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>LOSSES</span>
+                        <strong id="stat-losses">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>DRAWS</span>
+                        <strong id="stat-draws">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>WIN STREAK</span>
+                        <strong id="stat-streak">0</strong>
+                    </div>
+
+                </div>
+
+                <!-- Match history -->
+
+                <div class="history-section">
+
+                    <h3>MATCH HISTORY</h3>
+
+                    <div id="match-history-list">
+                        <p class="history-empty">
+                            No matches recorded yet.
+                        </p>
+                    </div>
+
+                </div>
+
+                <button type="button" id="statistics-done-button" class="btn btn-play">
+                    DONE
+                </button>
+
+            </div>
+
+        </div>
 
     </main>
 
